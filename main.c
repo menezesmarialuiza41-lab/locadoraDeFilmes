@@ -52,43 +52,74 @@ for (i = 0; i < quantidade; i++){
     }
 }
 }
-void alugarFilme(){
-int codigoBusca;
-int encontrado = 0;
-int i;
 
-printf("\n---ALUGAR FILME ---\n");
-if(quantidade == 0) {
-    printf("\nNenhum filme cadastrado!\n");
-    }else {
-    printf("\nFilmes Cdastrados: \n");
-    for (i = 0; i < quantidade; i++){
-        printf("Codigo: %d - %s\n",
-               filmes[i].codigo,
-               filmes[i].titulo);
+void alugarFilme() {
 
-}
-printf("Digite o codigo do filme: ");
-scanf("%d", &codigoBusca);
+    int codigoBusca;
+    int encontrado = 0;
+    int i;
 
-for (i =0; i < quantidade; i++){
-    if (filmes[i].codigo == codigoBusca){
-        encontrado = 1;
-        if(filmes[i].disponivel == 1) {
-            filmes[i].disponivel = 0;
-            printf("\nFilme alugado com sucesso!\n");
-        } else{
-        printf("Este filme ja esta alugado!\n");
+    printf("\n===== ALUGAR FILME =====\n");
+
+    if (quantidade == 0) {
+        printf("\nNenhum filme cadastrado!\n");
+        return;
+    }
+
+    printf("\n===== FILMES CADASTRADOS =====\n");
+
+    for (i = 0; i < quantidade; i++) {
+
+        printf("\nCodigo: %d", filmes[i].codigo);
+        printf("\nTitulo: %s", filmes[i].titulo);
+
+        if (filmes[i].disponivel == 1) {
+            printf("\nStatus: Disponivel\n");
+        } else {
+            printf("\nStatus: Alugado\n");
         }
-        break;
+    }
+
+    printf("\nDigite o codigo do filme que deseja alugar: ");
+    scanf("%d", &codigoBusca);
+
+    printf("\nProcurando codigo: %d\n", codigoBusca);
+
+   for (i = 0; i < quantidade; i++) {
+
+    printf("\nComparando codigo digitado: %d", codigoBusca);
+    printf("\nCom codigo cadastrado: %d\n", filmes[i].codigo);
+
+    if (filmes[i].codigo == codigoBusca) {
+
+            encontrado = 1;
+
+            if (filmes[i].disponivel == 1) {
+
+                filmes[i].disponivel = 0;
+
+                printf("\nFilme alugado com sucesso!\n");
+                printf("Titulo: %s\n", filmes[i].titulo);
+
+            } else {
+
+                printf("\nEste filme ja esta alugado!\n");
+
+            }
+
+            break;
         }
+    }
+
+    if (encontrado == 0) {
+
+        printf("\nFilme nao encontrado!\n");
 
     }
-    if (encontrado == 0){
-        printf("\nCodigo nao encontrado!\n");
-    }
-    }
+
+    printf("\n========================\n");
 }
+
 
 
 void devolverFilme(){
