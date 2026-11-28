@@ -55,29 +55,41 @@ for (i = 0; i < quantidade; i++){
 void alugarFilme(){
 int codigoBusca;
 int encontrado = 0;
-int i = 0;
+int i;
 
 printf("\n---ALUGAR FILME ---\n");
+if(quantidade == 0) {
+    printf("\nNenhum filme cadastrado!\n");
+    }else {
+    printf("\nFilmes Cdastrados: \n");
+    for (i = 0; i < quantidade; i++){
+        printf("Codigo: %d - %s\n",
+               filmes[i].codigo,
+               filmes[i].titulo);
+
+}
 printf("Digite o codigo do filme: ");
 scanf("%d", &codigoBusca);
 
-while (i < quantidade && encontrado == 0){
-    if (filmes[i].disponivel == codigoBusca){
-        escontrado = 1;
-
-        if (filmes[i].disponivel == 1) {
+for (i =0; i < quantidade; i++){
+    if (filmes[i].codigo == codigoBusca){
+        encontrado = 1;
+        if(filmes[i].disponivel == 1) {
             filmes[i].disponivel = 0;
-            printf ("\nFilme alugado com sucesso!\n");
-        }else {
-        printf("\nEste filme ja esta alugado!\n");
+            printf("\nFilme alugado com sucesso!\n");
+        } else{
+        printf("Este filme ja esta alugado!\n");
         }
+        break;
         }
-        i++;
+
     }
     if (encontrado == 0){
-        printf("\nFilme nao encontrado!\n");
+        printf("\nCodigo nao encontrado!\n");
+    }
     }
 }
+
 
 void devolverFilme(){
 int codigoBusca;
@@ -106,25 +118,99 @@ while (i < quantidade && encontrado == 0){
     }
 }
 
+void consultarFilme() {
+
+    int codigoBusca;
+    int encontrado = 0;
+    int i;
+
+    printf("\n===== CONSULTAR FILME =====\n");
+
+    printf("Digite o codigo do filme: ");
+    scanf("%d", &codigoBusca);
+
+    for (i = 0; i < quantidade; i++) {
+
+        if (filmes[i].codigo == codigoBusca) {
+
+            encontrado = 1;
+
+            printf("\nFilme encontrado!\n");
+
+            printf("Codigo: %d\n", filmes[i].codigo);
+
+            printf("Titulo: %s\n", filmes[i].titulo);
+
+            if (filmes[i].disponivel == 1) {
+
+                printf("Situacao: Disponivel\n");
+
+            } else {
+
+                printf("Situacao: Alugado\n");
+
+            }
+        }
+    }
+
+    if (encontrado == 0) {
+
+        printf("\nFilme nao encontrado!\n");
+
+    }
+}
+
 int main (){
+    int opcao;
+
+    do{
+
 printf ("------- LOCADORA DE FILMES ------- \n");
-printf ("Sistema iniciado! \n");
+printf("\n1- Cadastrar Filme");
+printf("\n2- Listar Filmes");
+printf("\n3- Alugar Filme");
+printf("\n4- Devolver Filme");
+printf("\n5- Consultar Filme");
+printf("\n0- Sair");
 
-cadastrarFilme();
+printf("\nEscolha uma opcao: ");
+scanf("%d", &opcao);
 
-listarFilmes();
+switch (opcao){
 
-alugarFilme();
+ case 1:
+     cadastrarFilme();
+     break;
 
-listarFilmes();
+ case 2:
+    listarFilmes();
+    break;
 
-devolverFilme();
+ case 3:
+    alugarFilme();
+    break;
 
-listarFilmes()
+ case 4:
+    devolverFilme();
+    break;
 
+ case 5:
+    consultarFilme();
+    break;
+
+ case 0:
+    printf("\nEncerrando o sistema\n");
+    break;
+
+ default:
+    printf("\nOpcao invalida! Tente novamente\n");
+break;
+    }
+}while(opcao != 0);
 
 return 0;
 }
+
 
 
 
