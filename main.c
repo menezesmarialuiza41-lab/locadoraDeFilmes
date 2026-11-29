@@ -35,7 +35,7 @@ printf ("\nLimite de filmes atingido. \n");
 void listarFilmes(){
 int i;
 
-printf("\n ---FILMES CADASTRADOS---\n");
+printf("\n -----FILMES CADASTRADOS-----\n");
 
 if (quantidade == 0){
 
@@ -44,8 +44,10 @@ if (quantidade == 0){
 for (i = 0; i < quantidade; i++){
     printf("\nCodigo: %d\n", filmes[i].codigo);
     printf("Titulo: %s\n", filmes[i].titulo);
+
     if(filmes[i].disponivel == 1){
         printf("Situacao: Disponivel\n");
+
     }else{
     printf("Situacao: Alugado\n");
         }
@@ -59,14 +61,14 @@ void alugarFilme() {
     int encontrado = 0;
     int i;
 
-    printf("\n===== ALUGAR FILME =====\n");
+    printf("\n-----ALUGAR FILME-----\n");
 
     if (quantidade == 0) {
         printf("\nNenhum filme cadastrado!\n");
         return;
     }
 
-    printf("\n===== FILMES CADASTRADOS =====\n");
+    printf("\n-----FILMES CADASTRADOS-----\n");
 
     for (i = 0; i < quantidade; i++) {
 
@@ -117,7 +119,7 @@ void alugarFilme() {
 
     }
 
-    printf("\n========================\n");
+    printf("\n-----------\n");
 }
 
 
@@ -127,13 +129,14 @@ int codigoBusca;
 int encontrado = 0;
 int i = 0;
 
-printf("\n ---DEVOLVER FILME---\n");
+printf("\n -----DEVOLVER FILME-----\n");
 printf ("Digite o codigo do filme: ");
 scanf("%d", &codigoBusca);
 
 while (i < quantidade && encontrado == 0){
     if (filmes[i].codigo == codigoBusca){
         encontrado = 1;
+
         if (filmes[i].disponivel == 0){
             filmes[i].disponivel = 1;
 
@@ -155,7 +158,7 @@ void consultarFilme() {
     int encontrado = 0;
     int i;
 
-    printf("\n===== CONSULTAR FILME =====\n");
+    printf("\n-----CONSULTAR FILME-----\n");
 
     printf("Digite o codigo do filme: ");
     scanf("%d", &codigoBusca);
@@ -196,7 +199,7 @@ int main (){
 
     do{
 
-printf ("------- LOCADORA DE FILMES ------- \n");
+printf ("-------LOCADORA DE FILMES------- \n");
 printf("\n1- Cadastrar Filme");
 printf("\n2- Listar Filmes");
 printf("\n3- Alugar Filme");
